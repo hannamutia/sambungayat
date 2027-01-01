@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Susun Ayat — Pilih Juz</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            cream: '#FAF7F0',
+            emeraldSoft: '#059669',
+            amberWarm: '#D97706',
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'Inter', 'sans-serif'],
+            arabic: ['"Amiri"', 'serif'],
+          }
+        }
+      }
+    };
+  </script>
+  <!-- Google Fonts: Amiri & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    .arabic-text {
+      font-family: 'Amiri', serif;
+      direction: rtl;
+      unicode-bidi: isolate;
+      line-height: 1.9;
+    }
+    a, button {
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
+    }
+  </style>
+</head>
+<body class="bg-[#FAF7F0] text-stone-800 dark:bg-[#0F1F1A] dark:text-stone-100 font-sans min-h-screen transition-colors duration-300 selection:bg-emerald-200 selection:text-emerald-900">
+
+  <!-- Container Utama Mobile-First -->
+  <div class="max-w-lg mx-auto min-h-screen flex flex-col p-4 pb-10 sm:shadow-2xl sm:border-x sm:border-stone-200/70 dark:sm:border-emerald-900/50 bg-[#FAF7F0] dark:bg-[#0F1F1A]">
+
+    <!-- Header Atas -->
+    <header class="flex items-start justify-between pt-3 pb-6">
+      <div>
+        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold tracking-wide bg-emerald-100 text-emerald-800 dark:bg-emerald-900/60 dark:text-emerald-300 mb-2">
+          <span>AL-QUR'AN</span>
+          <span>•</span>
+          <span>SUSUN KATA</span>
+        </span>
+        <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-stone-900 dark:text-white">
+          Susun Ayat
+        </h1>
+        <p class="text-sm text-stone-500 dark:text-stone-400 mt-1">
+          Pilih Juz yang ingin kamu latih hari ini
+        </p>
+      </div>
+
+      <!-- Tombol Dark Mode -->
+      <button id="theme-toggle" onclick="toggleTheme()" aria-label="Ganti Tema"
+        class="w-12 h-12 rounded-2xl bg-white dark:bg-emerald-950/70 border border-stone-200 dark:border-emerald-800/60 shadow-sm flex items-center justify-center text-amber-600 dark:text-amber-400 hover:scale-105 active:scale-95 transition shrink-0">
+        <svg id="icon-moon" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/>
+        </svg>
+        <svg id="icon-sun" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/>
+        </svg>
+      </button>
+    </header>
+
+    <!-- Banner Info Singkat -->
+    <div class="mb-6 p-4 rounded-2xl bg-emerald-50/90 dark:bg-emerald-950/40 border border-emerald-200/70 dark:border-emerald-800/50 flex items-center gap-3.5">
+      <div class="w-11 h-11 rounded-xl bg-emerald-600 text-white flex items-center justify-center shrink-0 shadow-sm">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
+        </svg>
+      </div>
+      <div class="text-xs sm:text-sm leading-snug text-emerald-950 dark:text-emerald-100">
+        Setiap Juz berisi mode permainan <strong>susun ayat per kata</strong> dari kanan ke kiri (RTL) dengan sistem skor & penyimpanan rekor otomatis.
+      </div>
+    </div>
+
+    <!-- Daftar Kartu Juz (Di-render otomatis dari array JUZ_LIST di JavaScript) -->
+    <main id="juz-list" class="space-y-3.5 flex-1">
+      <!-- Kartu Juz akan muncul di sini -->
+    </main>
+
+    <!-- Footer Kecil -->
+    <footer class="mt-8 pt-4 border-t border-stone-200/70 dark:border-emerald-900/50 text-center">
+      <p class="text-xs text-stone-400 dark:text-stone-500">
+        Untuk menambah Juz baru, cukup tambahkan item pada <code class="px-1.5 py-0.5 rounded bg-stone-200/70 dark:bg-emerald-900/50 text-stone-600 dark:text-emerald-300">JUZ_LIST</code> di kode file ini.
+      </p>
+    </footer>
+
+  </div>
+
+  <script>
+    // =========================================================
+    // 1. DAFTAR JUZ (TINGGAL TAMBAH DI SINI JIKA ADA JUZ BARU!)
+    //    Pastikan nama file di properti `file` sama persis dengan
+    //    nama file HTML yang kamu simpan di folder yang sama.
+    // =========================================================
+    const JUZ_LIST = [
+      {
+        juz: 30,
+        title: "Juz 30",
+        subtitle: "Juz 'Amma",
+        arabic: "جُزْءُ عَمَّ",
+        surahCount: 37,
+        range: "An-Naba s.d. An-Nas",
+        file: "juz30.html",
+        badge: "Paling Populer"
+      },
+      {
+        juz: 29,
+        title: "Juz 29",
+        subtitle: "Tabarakalladzi",
+        arabic: "تَبَارَكَ الَّذِي",
+        surahCount: 11,
+        range: "Al-Mulk s.d. Al-Mursalat",
+        file: "juz29.html",
+        badge: null
+      },
+      {
+        juz: 28,
+        title: "Juz 28",
+        subtitle: "Qad Sami'a",
+        arabic: "قَدْ سَمِعَ",
+        surahCount: 9,
+        range: "Al-Mujadilah s.d. At-Tahrim",
+        file: "juz28.html",
+        badge: null
+      }
+
+      // CONTOH CARA MENAMBAH JUZ BARU NANTI:
+      // Hapus tanda // di bawah ini jika file juz27.html sudah siap.
+      // ,{
+      //   juz: 27,
+      //   title: "Juz 27",
+      //   subtitle: "Qala Fama Khatbukum",
+      //   arabic: "قَالَ فَمَا خَطْبُكُمْ",
+      //   surahCount: 7,
+      //   range: "Adz-Dzariyat s.d. Al-Hadid",
+      //   file: "juz27.html",
+      //   badge: "Baru"
+      // }
+    ];
+
+    // =========================================================
+    // 2. RENDER KARTU JUZ
+    // =========================================================
+    function renderJuzCards() {
+      const container = document.getElementById('juz-list');
+      if (!container) return;
+      container.innerHTML = '';
+
+      JUZ_LIST.forEach(item => {
+        const card = document.createElement('a');
+        card.href = item.file;
+        card.className = 'block p-4 rounded-2xl bg-white dark:bg-emerald-950/60 border border-stone-200 dark:border-emerald-800/60 shadow-sm hover:border-emerald-400 hover:shadow-md active:scale-[0.98] transition group';
+
+        card.innerHTML = `
+          <div class="flex items-center gap-4">
+            <!-- Nomor Juz -->
+            <div class="w-14 h-14 rounded-2xl bg-emerald-100 dark:bg-emerald-900/60 text-emerald-800 dark:text-emerald-300 flex flex-col items-center justify-center shrink-0 group-hover:bg-emerald-600 group-hover:text-white transition">
+              <span class="text-[10px] font-bold uppercase tracking-wider leading-none opacity-80">Juz</span>
+              <span class="text-xl font-extrabold leading-tight">${item.juz}</span>
+            </div>
+
+            <!-- Info Tengah -->
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center gap-2 flex-wrap">
+                <h2 class="text-base sm:text-lg font-extrabold text-stone-900 dark:text-white leading-tight">${item.subtitle}</h2>
+                ${item.badge ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-800 dark:bg-amber-900/50 dark:text-amber-300">${item.badge}</span>` : ''}
+              </div>
+              <p class="text-xs font-medium text-stone-500 dark:text-stone-400 mt-0.5 truncate">${item.range}</p>
+              <div class="mt-2 inline-flex items-center gap-1.5 text-[11px] font-bold text-emerald-700 dark:text-emerald-400">
+                <span>${item.surahCount} Surah</span>
+                <span class="text-stone-300 dark:text-emerald-800">•</span>
+                <span class="arabic-text text-sm text-stone-700 dark:text-emerald-200 leading-none">${item.arabic}</span>
+              </div>
+            </div>
+
+            <!-- Panah Kanan -->
+            <div class="w-9 h-9 rounded-xl bg-stone-100 dark:bg-emerald-900/40 text-stone-500 dark:text-emerald-300 flex items-center justify-center shrink-0 group-hover:translate-x-0.5 group-hover:bg-emerald-50 dark:group-hover:bg-emerald-800/60 transition">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
+              </svg>
+            </div>
+          </div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    // =========================================================
+    // 3. TEMA (LIGHT / DARK MODE - SINKRON DENGAN FILE GAME)
+    // =========================================================
+    function initTheme() {
+      const saved = localStorage.getItem('susun_ayat_theme');
+      const isDark = saved === 'dark' || (!saved && window.matchMedia('(prefers-color-scheme: dark)').matches);
+      document.documentElement.classList.toggle('dark', isDark);
+      updateThemeIcons(isDark);
+    }
+
+    function toggleTheme() {
+      const isDark = document.documentElement.classList.toggle('dark');
+      localStorage.setItem('susun_ayat_theme', isDark ? 'dark' : 'light');
+      updateThemeIcons(isDark);
+    }
+
+    function updateThemeIcons(isDark) {
+      const moon = document.getElementById('icon-moon');
+      const sun = document.getElementById('icon-sun');
+      if (moon && sun) {
+        moon.classList.toggle('hidden', isDark);
+        sun.classList.toggle('hidden', !isDark);
+      }
+    }
+
+    // Inisialisasi
+    initTheme();
+    renderJuzCards();
+  </script>
+</body>
+</html>
